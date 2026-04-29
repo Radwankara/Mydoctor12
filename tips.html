@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#764ba2">
+    <link rel="manifest" href="manifest.json">
+    <title>نصائح صحية - طبيبي بلس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i> طبيبي بلس
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+                <li><a href="diseases.html"><i class="fas fa-briefcase-medical"></i> الأمراض</a></li>
+                <li><a href="tips.html"><i class="fas fa-lightbulb"></i> نصائح</a></li>
+                <li><a href="booking.html"><i class="fas fa-calendar-check"></i> حجز</a></li>
+                <div class="nav-auth-btns" id="authNavGroup">
+                    <li class="btn-login-nav"><a href="login.html">دخول</a></li>
+                    <li class="btn-reg-nav"><a href="register.html">سجل</a></li>
+                </div>
+                <div id="userWidget">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div>
+                        <strong id="userNameDisplay"></strong>
+                        <span class="logout-link" onclick="logout()">خروج</span>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-hero">
+            <h1>نصائح يومية لصحة أفضل</h1>
+        </div>
+        <div style="max-width:900px;margin:0 auto 40px;padding:0 20px">
+            <div class="info-card" style="border-right-color:#2ecc71">
+                <div class="info-icon" style="color:#2ecc71"><i class="fas fa-tint"></i></div>
+                <div>
+                    <h3>الماء إكسير الحياة</h3>
+                    <p>8 أكواب يومياً لتنظيف الكلى وتحسين البشرة والتركيز</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-bed"></i></div>
+                <div>
+                    <h3>النوم الجيد</h3>
+                    <p>7-8 ساعات لتجديد الخلايا وزيادة المناعة والتركيز</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color:#00b894"><i class="fas fa-dumbbell"></i></div>
+                <div>
+                    <h3>الرياضة اليومية</h3>
+                    <p>30 دقيقة مشي سريع لتقوية القلب وتقليل التوتر</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color:#fdcb6e"><i class="fas fa-apple-alt"></i></div>
+                <div>
+                    <h3>الخضروات والفواكه</h3>
+                    <p>5 حصص يومياً للفيتامينات ومضادات الأكسدة</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-sun"></i></div>
+                <div>
+                    <h3>فيتامين D</h3>
+                    <p>15 دقيقة شمس يومياً للعظام والمناعة</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color:#e17055"><i class="fas fa-smoking-ban"></i></div>
+                <div>
+                    <h3>الإقلاع عن التدخين</h3>
+                    <p>يحسن التنفس والقلب في أسابيع قليلة</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color:#74b9ff"><i class="fas fa-masks-theater"></i></div>
+                <div>
+                    <h3>الحد من السكريات</h3>
+                    <p>يقلل خطر السكري والسمنة والتسوس</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-clock"></i></div>
+                <div>
+                    <h3>الإفطار مهم</h3>
+                    <p>يحسن التمثيل الغذائي والتركيز طوال اليوم</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color:#00cec9"><i class="fas fa-heart"></i></div>
+                <div>
+                    <h3>التواصل الاجتماعي</h3>
+                    <p>يقلل الاكتئاب ويقوي المناعة</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-ban"></i></div>
+                <div>
+                    <h3>تجنب الإجهاد</h3>
+                    <p>التأمل 10 دقائق يومياً للصحة النفسية</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color:#fd79a8"><i class="fas fa-shield-virus"></i></div>
+                <div>
+                    <h3>غسل اليدين</h3>
+                    <p>أفضل وقاية من 80% من الأمراض المعدية</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="color:#6c5ce7"><i class="fas fa-stethoscope"></i></div>
+                <div>
+                    <h3>فحص دوري</h3>
+                    <p>سنوي للكشف المبكر عن المشاكل الصحية</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span class="footer-logo">طبيبي بلس <i class="fas fa-plus-circle"></i></span>
+        <p>دليلك الصحي الذكي</p>
+        <div class="footer-copy">© 2024 جميع الحقوق محفوظة</div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div id="chat-wrapper">
+        <div id="chat-bubble" title="مساعد ذكي">
+            <i class="fas fa-comment-medical"></i>
+            <div class="notification-badge">!</div>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <strong>المساعد الذكي</strong>
+                        <small>جاهز للمساعدة</small>
+                    </div>
+                </div>
+                <i class="fas fa-times" onclick="toggleChat()"></i>
+            </div>
+            <div id="chat-messages">
+                <div class="msg bot">مرحباً! صف لي أعراضك للتشخيص السريع 🤖</div>
+            </div>
+            <div id="chat-input-area">
+                <input id="user-msg" placeholder="اكتب أو اضغط 🎤" onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="voice-btn" onclick="startVoice()" title="صوتي"><i>🎤</i></button>
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+    <script>initPage();</script>
+</body>
+</html>

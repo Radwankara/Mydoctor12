@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - طبيبي بلس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i> طبيبي بلس
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+                <li><a href="diseases.html"><i class="fas fa-briefcase-medical"></i> الأمراض</a></li>
+                <li><a href="tips.html"><i class="fas fa-lightbulb"></i> نصائح</a></li>
+                <li><a href="booking.html"><i class="fas fa-calendar-check"></i> حجز</a></li>
+                <div class="nav-auth-btns" id="authNavGroup">
+                    <li class="btn-login-nav"><a href="login.html">دخول</a></li>
+                    <li class="btn-reg-nav"><a href="register.html">سجل</a></li>
+                </div>
+                <div id="userWidget">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div>
+                        <strong id="userNameDisplay"></strong>
+                        <span class="logout-link" onclick="logout()">خروج</span>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-hero">
+            <h1>إنشاء حسابك الطبي</h1>
+        </div>
+        <div class="auth-container">
+            <h2 class="form-title">إنشاء حساب جديد</h2>
+            <form id="regForm">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="regPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <button type="submit" class="main-btn">تسجيل الحساب</button>
+            </form>
+            <p style="text-align:center;margin-top:20px">
+                لديك حساب؟ <a href="login.html" style="color:#764ba2;font-weight:bold;">دخول</a>
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <span class="footer-logo">طبيبي بلس <i class="fas fa-plus-circle"></i></span>
+        <p>دليلك الصحي الذكي</p>
+        <div class="footer-copy">© 2024 جميع الحقوق محفوظة</div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div id="chat-wrapper">
+        <div id="chat-bubble" title="مساعد ذكي">
+            <i class="fas fa-comment-medical"></i>
+            <div class="notification-badge">!</div>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <strong>المساعد الذكي</strong>
+                        <small>جاهز للمساعدة</small>
+                    </div>
+                </div>
+                <i class="fas fa-times" onclick="toggleChat()"></i>
+            </div>
+            <div id="chat-messages">
+                <div class="msg bot">مرحباً! صف لي أعراضك للتشخيص السريع 🤖</div>
+            </div>
+            <div id="chat-input-area">
+                <input id="user-msg" placeholder="اكتب أو اضغط 🎤" onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="voice-btn" onclick="startVoice()" title="صوتي"><i>🎤</i></button>
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('regForm').onsubmit = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            if (name.length < 3 || password.length < 6) {
+                showToast('تأكد من البيانات', 'error');
+                return;
+            }
+            showToast(`تم إنشاء حساب ${name} بنجاح!`);
+            window.location.href = 'index.html';
+        };
+        initPage();
+    </script>
+</body>
+</html>

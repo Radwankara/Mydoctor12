@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#764ba2">
+    <link rel="manifest" href="manifest.json">
+    <title>تحاليلي وصوري - طبيبي بلس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i> طبيبي بلس
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+                <li><a href="diseases.html"><i class="fas fa-briefcase-medical"></i> الأمراض</a></li>
+                <li><a href="tips.html"><i class="fas fa-lightbulb"></i> نصائح</a></li>
+                <li><a href="booking.html"><i class="fas fa-calendar-check"></i> حجز</a></li>
+                <li class="active-nav"><a href="my-bookings.html"><i class="fas fa-list"></i> حجوزاتي</a></li>
+                <li><a href="analytics.html"><i class="fas fa-chart-bar"></i> تحليلات</a></li>
+                <li><a href="emergency.html" style="background: #e74c3c; padding: 8px 15px; border-radius: 20px; color: white; margin: 0 5px;"><i class="fas fa-ambulance"></i> طوارئ</a></li>
+                <div class="nav-auth-btns" id="authNavGroup">
+                    <li class="btn-login-nav"><a href="login.html">دخول</a></li>
+                    <li class="btn-reg-nav"><a href="register.html">سجل</a></li>
+                </div>
+                <div id="userWidget">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div>
+                        <strong id="userNameDisplay"></strong>
+                        <span class="logout-link" onclick="logout()">خروج</span>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-hero">
+            <h1>📄 تحاليلي وصوري الطبية</h1>
+            <p>ارفع تحاليلك وصورك الطبية - خاصتك فقط</p>
+        </div>
+
+        <!-- Upload Section -->
+        <div style="max-width: 700px; margin: 0 auto; padding: 20px;">
+            <div class="booking-form" style="margin-bottom: 30px;">
+                <h2 class="form-title">
+                    <i class="fas fa-cloud-upload-alt"></i> رفع ملف جديد
+                </h2>
+                
+                <div class="form-group">
+                    <label>نوع الملف</label>
+                    <select id="reportType" class="booking-select" style="border-radius: 15px;">
+                        <option value="تحليل">🧪 تحليل دم/بول</option>
+                        <option value="أشعة">🩻 أشعة (X-Ray, CT, MRI)</option>
+                        <option value="موجات">📡 موجات صوتية</option>
+                        <option value="تقرير">📋 تقرير طبي</option>
+                        <option value="صورة">📷 صورة طبية</option>
+                        <option value="أخرى">📁 أخرى</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>اسم الملف/التحليل</label>
+                    <i class="fas fa-file-medical"></i>
+                    <input type="text" id="reportName" placeholder="مثال: تحليل دم شامل - صورة دم">
+                </div>
+                
+                <div class="form-group">
+                    <label>تاريخ التحليل</label>
+                    <i class="fas fa-calendar"></i>
+                    <input type="date" id="reportDate">
+                </div>
+                
+                <div class="form-group">
+                    <label>ارفع الملف (صورة/PDF)</label>
+                    <div style="border: 2px dashed #764ba2; border-radius: 15px; padding: 30px; text-align: center; cursor: pointer; background: #f8faff;" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #764ba2;"></i>
+                        <p style="margin: 10px 0;">اضغط أو اسحب الملف هنا</p>
+                        <small style="color: var(--text-light);">JPG, PNG, PDF - حتى 5MB</small>
+                        <input type="file" id="fileInput" accept="image/*,.pdf" style="display: none;" onchange="handleFileSelect(event)">
+                    </div>
+                </div>
+                
+                <div id="previewArea" style="display: none; margin: 15px 0; text-align: center;">
+                    <img id="imagePreview" style="max-width: 200px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                </div>
+                
+                <button onclick="saveReport()" class="main-btn">
+                    <i class="fas fa-save"></i> حفظ الملف
+                </button>
+            </div>
+
+            <!-- Reports Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 30px;">
+                <div class="stat-card" style="grid-column: 1/-1; text-align: center;">
+                    <i class="fas fa-folder-open" style="font-size: 3rem; color: #764ba2;"></i>
+                    <h3>ملفاتك الطبية</h3>
+                    <p>محفوظة بأمان (localStorage)</p>
+                </div>
+            </div>
+            
+            <div id="reportsGrid" class="dashboard-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                <!-- Reports loaded by JS -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span class="footer-logo">طبيبي بلس <i class="fas fa-plus-circle"></i></span>
+        <p>دليلك الصحي الذكي</p>
+        <div class="footer-copy">© 2024 جميع الحقوق محفوظة</div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let selectedFile = null;
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('الملف كبير جداً - maximum 5MB', 'error');
+                return;
+            }
+            
+            selectedFile = file;
+            const reader = new FileReader();
+            
+            if (file.type.startsWith('image/')) {
+                reader.onload = function(event) {
+                    document.getElementById('imagePreview').src = event.target.result;
+                    document.getElementById('previewArea').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('previewArea').style.display = 'none';
+            }
+            
+            showToast('تم اختيار: ' + file.name);
+        }
+
+        function saveReport() {
+            const type = document.getElementById('reportType').value;
+            const name = document.getElementById('reportName').value.trim();
+            const date = document.getElementById('reportDate').value || new Date().toISOString().split('T')[0];
+            
+            if (!name) {
+                showToast('اكتب اسم الملف', 'error');
+                return;
+            }
+            
+            const reports = JSON.parse(localStorage.getItem('tabibi_reports') || '[]');
+            
+            const newReport = {
+                id: Date.now(),
+                type,
+                name,
+                date,
+                fileName: selectedFile?.name || '',
+                fileType: selectedFile?.type || '',
+                // Store as base64 for images (limited), for PDF just store name (simulated)
+                image: selectedFile && selectedFile.type.startsWith('image/') ? document.getElementById('imagePreview').src : null,
+                uploadedAt: new Date().toISOString()
+            };
+            
+            reports.unshift(newReport);
+            localStorage.setItem('tabibi_reports', JSON.stringify(reports));
+            
+            showToast('تم حفظ الملف بنجاح!');
+            loadReports();
+            
+            // Reset form
+            document.getElementById('reportName').value = '';
+            document.getElementById('reportDate').value = '';
+            document.getElementById('fileInput').value = '';
+            document.getElementById('previewArea').style.display = 'none';
+            selectedFile = null;
+        }
+
+        function loadReports() {
+            const reports = JSON.parse(localStorage.getItem('tabibi_reports') || '[]');
+            const grid = document.getElementById('reportsGrid');
+            
+            if (reports.length === 0) {
+                grid.innerHTML = '<div class="stat-card" style="grid-column: 1/-1; text-align: center;"><i class="fas fa-file-medical-alt" style="font-size: 3rem; color: #95a5a6;"></i><h3>لا توجد ملفات</h3><p>ارفع أول تحليل الآن</p></div>';
+                return;
+            }
+            
+            const icons = {
+                'تحليل': 'fa-vial',
+                'أشعة': 'fa-x-ray',
+                'موجات': 'fa-wave-square',
+                'تقرير': 'fa-file-alt',
+                'صورة': 'fa-camera',
+                'أخرى': 'fa-file'
+            };
+            
+            grid.innerHTML = reports.map(r => `
+                <div class="doctor-card">
+                    ${r.image ? `<div class="doc-image" style="padding: 10px;"><img src="${r.image}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px;"></div>` : `<div class="doc-image" style="background: linear-gradient(135deg, #667eea, #764ba2);"><i class="fas ${icons[r.type] || 'fa-file'}" style="color: white; font-size: 3rem;"></i></div>`}
+                    <div class="doc-info">
+                        <h4 class="doc-name" style="font-size: 1rem;">${r.name}</h4>
+                        <span class="doc-spec" style="background: #f0f4f8; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem;">${r.type}</span>
+                        <div style="margin-top: 10px; font-size: 0.85rem; color: var(--text-light);">
+                            <i class="fas fa-calendar"></i> ${r.date}
+                        </div>
+                        <div style="display: flex; gap: 5px; margin-top: 10px;">
+                            ${r.image ? `<button onclick="viewImage('${r.image}')" class="book-btn" style="flex: 1; font-size: 0.8rem;"><i class="fas fa-eye"></i> عرض</button>` : ''}
+                            <button onclick="deleteReport(${r.id})" class="book-btn" style="background: #e74c3c; flex: 1; font-size: 0.8rem;"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            showToast(`تم تحميل ${reports.length} ملف`);
+        }
+
+        function viewImage(src) {
+            const win = window.open('', '_blank');
+            win.document.write('<img src="' + src + '" style="max-width: 100%;">');
+        }
+
+        function deleteReport(id) {
+            if (!confirm('حذف هذا الملف؟')) return;
+            let reports = JSON.parse(localStorage.getItem('tabibi_reports') || '[]');
+            reports = reports.filter(r => r.id !== id);
+            localStorage.setItem('tabibi_reports', JSON.stringify(reports));
+            loadReports();
+            showToast('تم الحذف');
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+            initPage();
+            loadReports();
+            document.getElementById('reportDate').value = new Date().toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>

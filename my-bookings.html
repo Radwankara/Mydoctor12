@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#764ba2">
+    <link rel="manifest" href="manifest.json">
+    <title>حجوزاتي - طبيبي بلس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i> طبيبي بلس
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+                <li><a href="diseases.html"><i class="fas fa-briefcase-medical"></i> الأمراض</a></li>
+                <li><a href="tips.html"><i class="fas fa-lightbulb"></i> نصائح</a></li>
+                <li><a href="booking.html"><i class="fas fa-calendar-check"></i> حجز</a></li>
+                <li><a href="my-bookings.html" class="active-nav"><i class="fas fa-list"></i> حجوزاتي</a></li>
+                <div class="nav-auth-btns" id="authNavGroup">
+                    <li class="btn-login-nav"><a href="login.html">دخول</a></li>
+                    <li class="btn-reg-nav"><a href="register.html">سجل</a></li>
+                </div>
+                <div id="userWidget">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div>
+                        <strong id="userNameDisplay"></strong>
+                        <span class="logout-link" onclick="logout()">خروج</span>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-hero">
+            <h1>حجوزاتك الطبية</h1>
+        </div>
+
+        <div class="dashboard-grid" id="bookings-grid">
+            <!-- Demo bookings - saved locally -->
+            <div class="stat-card" style="text-align:center; grid-column: 1/-1;">
+                <i class="fas fa-calendar-alt" style="font-size:4rem; color:#764ba2;"></i>
+                <h3>حجوزاتك محفوظة هنا</h3>
+                <p>الحجوزات تُحفظ تلقائياً محلياً (localStorage)</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span class="footer-logo">طبيبي بلس <i class="fas fa-plus-circle"></i></span>
+        <p>دليلك الصحي الذكي</p>
+        <div class="footer-copy">© 2024 جميع الحقوق محفوظة</div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function loadBookings() {
+            const bookings = JSON.parse(localStorage.getItem('tabibi_bookings') || '[]');
+            const grid = document.getElementById('bookings-grid');
+            
+            if (bookings.length === 0) {
+                grid.innerHTML = `
+                    <div class="stat-card" style="grid-column: 1/-1; text-align:center;">
+                        <i class="fas fa-calendar-times" style="font-size:4rem; color:#95a5a6;"></i>
+                        <h3>لا توجد حجوزات حالياً</h3>
+                        <p>احجز موعدك الأول من <a href="booking.html" style="color:#764ba2;">صفحة الحجز</a></p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = bookings.map(booking => `
+                <div class="info-card">
+                    <div class="info-icon" style="background: ${booking.color || '#764ba2'}">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div>
+                        <h4>${booking.doctor}</h4>
+                        <p><strong>الأعراض:</strong> ${booking.symptoms}</p>
+                        <p><strong>التاريخ:</strong> ${new Date(booking.date).toLocaleString('ar-SA')}</p>
+                        <p><strong>الهاتف:</strong> ${booking.phone}</p>
+                        <div style="margin-top:10px;">
+                            <button onclick="bookDoctor('${booking.doctor.split(' ')[2]}', '${booking.phone.match(/(\\d+)/)[1]}')" class="book-btn" style="padding:8px 16px;font-size:0.9rem;">
+                                📱 واتساب الطبيب
+                            </button>
+                            <button onclick="cancelBooking('${booking.id}')" class="book-btn" style="background:#e74c3c;padding:8px 16px;font-size:0.9rem;margin-left:10px;">
+                                ❌ إلغاء
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function cancelBooking(id) {
+            let bookings = JSON.parse(localStorage.getItem('tabibi_bookings') || '[]');
+            bookings = bookings.filter(b => b.id !== id);
+            localStorage.setItem('tabibi_bookings', JSON.stringify(bookings));
+            loadBookings();
+            showToast('تم إلغاء الحجز');
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+            initPage();
+            loadBookings();
+        });
+    </script>
+</body>
+</html>

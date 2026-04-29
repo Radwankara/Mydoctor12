@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e74c3c">
+    <link rel="manifest" href="manifest.json">
+    <title>طوارئ - طبيبي بلس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i> طبيبي بلس
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+                <li><a href="diseases.html"><i class="fas fa-briefcase-medical"></i> الأمراض</a></li>
+                <li><a href="tips.html"><i class="fas fa-lightbulb"></i> نصائح</a></li>
+                <li><a href="booking.html"><i class="fas fa-calendar-check"></i> حجز</a></li>
+                <li class="active-nav"><a href="emergency.html" style="color: white;"><i class="fas fa-ambulance"></i> طوارئ</a></li>
+                <li onclick="getEmergency()" style="background: #e74c3c; padding: 8px 15px; border-radius: 20px; color: white; cursor: pointer;">
+                    <i class="fas fa-map-marker-alt"></i> GPS
+                </li>
+                <div class="nav-auth-btns" id="authNavGroup">
+                    <li class="btn-login-nav"><a href="login.html">دخول</a></li>
+                    <li class="btn-reg-nav"><a href="register.html">سجل</a></li>
+                </div>
+                <div id="userWidget">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div>
+                        <strong id="userNameDisplay"></strong>
+                        <span class="logout-link" onclick="logout()">خروج</span>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-hero" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+            <h1>🚨 قسم الطوارئ</h1>
+            <p>أقرب مستشفيات الطوارئ 24/7</p>
+        </div>
+
+        <div style="text-align: center; padding: 20px;">
+            <button class="ai-consult-btn" onclick="getEmergency()" style="background: linear-gradient(135deg, #e74c3c, #c0392b); box-shadow: 0 15px 35px rgba(231, 76, 60, 0.4);">
+                <i class="fas fa-map-marker-alt"></i> تحديد موقعي الجغرافي GPS
+            </button>
+            <p style="color: var(--text-light); margin-top: 15px; font-size: 1.1rem;">
+                📍 اسمح بالموقع للحصول على أقرب مستشفى
+            </p>
+        </div>
+
+        <!-- Search Filter -->
+        <div style="max-width: 600px; margin: 20px auto; padding: 0 20px;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <i class="fas fa-search" style="top: 42px;"></i>
+                <input type="text" id="searchCity" placeholder="ابحث باسم المدينة أو التخصص..." oninput="filterHospitals()" style="border-radius: 20px;">
+            </div>
+        </div>
+
+        <div class="dashboard-grid" id="hospitals-grid" style="padding: 20px;">
+            <!-- Hospitals loaded by JS -->
+            <div class="stat-card" style="text-align: center;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: #e74c3c;"></i>
+                <h3>جاري تحميل المستشفيات...</h3>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span class="footer-logo">طبيبي بلس <i class="fas fa-plus-circle"></i></span>
+        <p>دليلك الصحي الذكي</p>
+        <div class="footer-copy">© 2024 جميع الحقوق محفوظة</div>
+    </footer>
+
+    <script src="js/auth. js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Emergency Hospitals Database (Fake) - 20 hospitals across Egypt
+        const emergencyHospitals = [
+            {name: 'مستشفى السلام الدولي', city: 'القاهرة', address: 'ميدان التحرير', phone: '0 1000001111', spec: 'طوارئ + حوادث', beds: 200, lat: 30.0444, lng: 31.2357},
+            {name: 'مستشفى دار الشفاء', city: 'الجيزة', address: 'المهندسين', phone: '0 1000002222', spec: 'عناية مركزة', beds: 150, lat: 30.0569, lng: 31.1995},
+            {name: 'مستشفى الرعايه', city: 'الإسكندرية', address: 'سيدي جابر', phone: '0 1000003333', spec: 'طوارئ عامة', beds: 180, lat: 31.2001, lng: 29.8833},
+            {name: 'مستشفى华山 الطبي', city: 'المقطم', address: 'الحي السابع', phone: '0 1000004444', spec: 'جراحة', beds: 120, lat: 30.0939, lng: 31.3252},
+            {name: 'مستشفى طوارئ الصعيد', city: 'أسيوط', address: 'شارع الد频道', phone: '0 1000005555', spec: 'طوارئ صعيد', beds: 100, lat: 27.1854, lng: 31.1689},
+            {name: 'مستشفى النور التخصصي', city: 'المنصورة', address: 'شارع البحر', phone: '0 1000006666', spec: 'قلب + أوعية', beds: 90, lat: 31.0400, lng: 31.3600},
+            {name: 'مستشفى الشرق الأوسط', city: 'طنطا', address: 'شارع الملكية', phone: '0 1000007777', spec: 'أطفال + ولادة', beds: 130, lat: 31.0500, lng: 31.0500},
+            {name: 'مستشفى القصور التخصصي', city: 'سوهاج', address: 'أول سوهاج', phone: '0 1000008888', spec: 'عظام + مفاصل', beds: 80, lat: 26.5600, lng: 31.7200},
+            {name: 'مستشفى المعرفة', city: 'الأقصر', address: 'شارع الرحلات', phone: '0 1000009999', spec: 'عيون + أنف', beds: 70, lat: 25.7000, lng: 32.6000},
+            {name: 'مستشفى المستقبل', city: 'الفيوم', address: 'شارع البرنس', phone: '0 1000011111', spec: 'غدد + سكري', beds: 60, lat: 29.3000, lng: 31.2800},
+            {name: 'مستشفى الرحمة الدولي', city: 'بورسعيد', address: 'شارع بورسعيد', phone: '0 1000012222', spec: 'أنف + أذن', beds: 50, lat: 31.2600, lng: 32.2800},
+            {name: 'مستشفى الوفاء', city: 'السويس', address: 'شارع工业', phone: '0 1000013333', spec: 'صدرية + تنفس', beds: 55, lat: 29.9700, lng: 32.5500},
+            {name: 'مستشفى الخليج التخصصي', city: 'الإسماعيلية', address: 'شارع القناة', phone: '0 1000014444', spec: 'مسالك + كلى', beds: 65, lat: 31.2000, lng: 32.2800},
+            {name: 'مستشفى الدلتا', city: 'الزقازيق', address: 'شارع الزراعة', phone: '0 1000015555', spec: 'باطنة + كبد', beds: 110, lat: 30.5800, lng: 31.5000},
+            {name: 'مستشفى النخبة', city: 'المنيا', address: 'شارع التrex', phone: '0 1000016666', spec: 'أعصاب + دماغ', beds: 75, lat: 28.1000, lng: 31.3500},
+            {name: 'مستشفى قنا العام', city: 'قنا', address: 'شارع قنا', phone: '0 1000017777', spec: 'طوارئ عامة', beds: 90, lat: 26.1500, lng: 32.7200},
+            {name: 'مستشفى الغربية', city: 'طنطا', address: 'شارع Alexandre', phone: '0 1000018888', spec: 'قلب أطفال', beds: 80, lat: 31.0500, lng: 31.0500},
+            {name: 'مستشفى الدقهلية', city: 'المنصورة', address: 'شارع البحيرة', phone: '0 1000019999', spec: 'نسا + ولادة', beds: 100, lat: 31.0400, lng: 31.3600},
+            {name: 'مستشفى الغربية الجديدة', city: 'كفر الشيخ', address: 'شارع الترعة', phone: '0 1000021111', spec: 'جلدية + ليبر', beds: 45, lat: 31.1200, lng: 30.9400},
+            {name: 'مستشفى أسوان الدولي', city: 'أسوان', address: 'شارعubt', phone: '0 1000022222', spec: 'علاج طبيعي', beds: 50, lat: 24.0900, lng: 32.8200}
+        ];
+
+        function populateHospitals(filter = '') {
+            const grid = document.getElementById('hospitals-grid');
+            if (!grid) return;
+
+            const filtered = emergencyHospitals.filter(h =>
+                !filter || h.name.includes(filter) || h.city.includes(filter) || h.spec.includes(filter)
+            );
+
+            grid.innerHTML = '';
+
+            filtered.forEach((hospital, i) => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card animate__animated animate__fadeInUp';
+                card.style.setProperty('--animate-delay', `${i * 0.05}s`);
+                card.innerHTML = `
+                    <div class="doc-image" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                        <i class="fas fa-hospital" style="color: white; font-size: 4rem;"></i>
+                    </div>
+                    <div class="doc-info">
+                        <h4 class="doc-name">${hospital.name}</h4>
+                        <span class="doc-spec" style="background: #fef2f2; color: #c0392b; padding: 4px 12px; border-radius: 10px;">${hospital.spec}</span>
+                        <div style="margin: 10px 0; color: var(--text-light); font-size: 0.9rem;">
+                            <i class="fas fa-map-marker-alt"></i> ${hospital.city} - ${hospital.address}<br>
+                            <i class="fas fa-bed"></i> ${hospital.beds} سرير<br>
+                            <i class="fas fa-phone"></i> ${hospital.phone}
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="book-btn" onclick="callHospital('${hospital.phone}')" style="background: #e74c3c; flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                <i class="fas fa-phone"></i> اتصال
+                            </button>
+                            <button class="book-btn" onclick="openHospitalLocation('${hospital.name} ${hospital.city}')" style="background: #3498db; flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                <i class="fas fa-map"></i> خريطة
+                            </button>
+                            <button class="book-btn" onclick="whatsappHospital('${hospital.phone}', '${hospital.name}')" style="background: #27ae60; flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                <i class="fab fa-whatsapp"></i> واتساب
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            showToast(`تم تحميل ${filtered.length} مستشفى طوارئ`);
+        }
+
+        function filterHospitals() {
+            const search = document.getElementById('searchCity').value;
+            populateHospitals(search);
+        }
+
+        function callHospital(phone) {
+            window.open(`tel:${phone.replace(/\s/g, '')}`);
+            showToast('جاري الاتصال...');
+        }
+
+        function openHospitalLocation(query) {
+            window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`, '_blank');
+        }
+
+        function whatsappHospital(phone, name) {
+            const cleanPhone = phone.replace(/\s/g, '');
+            window.open(`https://wa.me/20${cleanPhone}?text=${encodeURIComponent('استعلام عن قسم الطوارئ: ' + name)}`, '_blank');
+        }
+
+        function getEmergency() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => showToast('تم تحديد موقعك! GPS ' + pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4)),
+                    () => showToast('تعذر تحديد الموقع', 'error')
+                );
+            } else {
+                showToast('المتصفح لا يدعم GPS', 'error');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+            toggleMenu();
+            populateHospitals();
+        });
+    </script>
+</body>
+</html>

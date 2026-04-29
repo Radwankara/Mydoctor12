@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#764ba2">
+    <link rel="manifest" href="manifest.json">
+    <title>الأطباء - طبيبي بلس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <i class="fas fa-hand-holding-medical"></i> طبيبي بلس
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="doctors.html"><i class="fas fa-user-md"></i> الأطباء</a></li>
+                <li><a href="diseases.html"><i class="fas fa-briefcase-medical"></i> الأمراض</a></li>
+                <li><a href="tips.html"><i class="fas fa-lightbulb"></i> نصائح</a></li>
+<li><a href="booking.html"><i class="fas fa-calendar-check"></i> حجز</a></li>
+                <li><a href="my-bookings.html"><i class="fas fa-list"></i> حجوزاتي</a></li>
+<li class="ai-nav-btn" onclick="toggleChat()" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); padding: 8px 15px; border-radius: 20px; color: white; margin: 0 5px;">
+                    <i class="fas fa-robot"></i> استشارة AI
+                </li>
+<li><a href="my-reports.html"><i class="fas fa-file-medical"></i> تحاليلي</a></li>
+                <li><a href="analytics.html"><i class="fas fa-chart-bar"></i> تحليلات</a></li>
+                <li><a href="emergency.html" style="background: #e74c3c; padding: 8px 15px; border-radius: 20px; color: white; margin: 0 5px;">
+                    <i class="fas fa-ambulance"></i> طوارئ
+                </a></li>
+                <div class="nav-auth-btns" id="authNavGroup">
+                    <li class="btn-login-nav"><a href="login.html">دخول</a></li>
+                    <li class="btn-reg-nav"><a href="register.html">سجل</a></li>
+                </div>
+                <div id="userWidget">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div>
+                        <strong id="userNameDisplay"></strong>
+                        <span class="logout-link" onclick="logout()">خروج</span>
+                    </div>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-hero">
+            <h1>نخبة الأطباء المتخصصين</h1>
+        </div>
+        
+        <!-- AI Consult Button in NavBar Area -->
+        <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, var(--primary-gradient)); color: white; margin: 0 -20px 30px;">
+            <button class="ai-consult-btn" onclick="showAIConsult()" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white;">
+                <i class="fas fa-robot"></i> استشارة AI فورية قبل الحجز
+            </button>
+        </div>
+
+<div class="dashboard-grid" id="doctors-grid">
+            <!-- Doctors populated by JS -->
+            <div class="stat-card" style="text-align:center;">
+                <i class="fas fa-spinner fa-spin" style="font-size:3rem;color:#764ba2;"></i>
+                <h3>جاري تحميل الأطباء...</h3>
+            </div>
+        </div>
+
+        <!-- Booking Modal for Doctor -->
+        <div class="booking-modal" id="doctorBookingModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button class="close-modal" onclick="closeDoctorBookingModal()">&times;</button>
+                    <h3 class="modal-title">حجز عند د. <span id="selectedDoctorName"></span></h3>
+                </div>
+                <div class="modal-body">
+                    <form id="doctorBookingForm">
+                        <div class="form-group">
+                            <label>الاسم الكامل</label>
+                            <i class="fas fa-user"></i>
+                            <input type="text" name="name" placeholder="اسمك الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <label>رقم الهاتف</label>
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" name="phone" placeholder="01xxxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الأعراض</label>
+                            <textarea name="symptoms" placeholder="صف أعراضك بالتفصيل..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>موعد مفضل</label>
+                            <input type="datetime-local" name="date">
+                        </div>
+                        <button type="submit" class="main-btn">📤 تأكيد الحجز وإرسال للواتساب</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span class="footer-logo">طبيبي بلس <i class="fas fa-plus-circle"></i></span>
+        <p>دليلك الصحي الذكي</p>
+        <div class="footer-copy">© 2024 جميع الحقوق محفوظة</div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div id="chat-wrapper">
+        <div id="chat-bubble" title="مساعد ذكي">
+            <i class="fas fa-comment-medical"></i>
+            <div class="notification-badge">!</div>
+        </div>
+        <div id="chat-window">
+            <div id="chat-header">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <strong>المساعد الذكي</strong>
+                        <small>جاهز للمساعدة</small>
+                    </div>
+                </div>
+                <i class="fas fa-times" onclick="toggleChat()"></i>
+            </div>
+            <div id="chat-messages">
+                <div class="msg bot">مرحباً! صف لي أعراضك للتشخيص السريع 🤖</div>
+            </div>
+            <div id="chat-input-area">
+                <input id="user-msg" placeholder="اكتب أو اضغط 🎤" onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="voice-btn" onclick="startVoice()" title="صوتي"><i>🎤</i></button>
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+<script>
+        // Doctor booking modal handler
+        document.getElementById('doctorBookingForm').onsubmit = function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const docName = this.dataset.name;
+            const docPhone = this.dataset.phone;
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            const symptoms = formData.get('symptoms');
+            const date = formData.get('date') || 'أقرب وقت';
+            
+            const msg = `طلب حجز جديد من ${name}\n📞 ${phone}\n👨‍⚕️ ${docName}\n📅 ${date}\n💊 ${symptoms}`;
+            
+            window.open(`https://wa.me/20${docPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+            showToast('تم إرسال طلب الحجز للطبيب عبر واتساب! ✅');
+            closeDoctorBookingModal();
+            this.reset();
+        };
+        initPage();
+    </script>
+</body>
+</html>

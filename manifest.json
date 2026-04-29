@@ -1,0 +1,14 @@
+{
+  "name": "طبيبي بلس - Tabibi Plus",
+  "short_name": "طبيبي",
+  "description": "دليلك الصحي الذكي",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8faff",
+  "theme_color": "#764ba2",
+  "icons": [{
+    "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9Ijk2IiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfMF8xKSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzBfMSIgeDE9IjUwJSIgeU1sZT0iMCUiIHgyPSI1MCUiIHkyPSIxMDAlIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2NjdlZWEiLz4KPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNzY0YmEyIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZD0iTTAsMTkyIEgzMiBMOTYsOTZMMjE2LDE5MiBMMjE2LDE2MCBMMzIwLDE2MCBMMzIwLDE5MiBMMzUyLDE5MiBMMzUyLDE2MCBMMzIwLDE2MCBMMzIwLDEyOCBMMjgwLDEyOCBMMjgwLDE2MCBMMjQwLDE2MCBMMjQwLDE5MiBMMTYwLDE5MiBMMTYwLDE2MCBMMTIwLDE2MCBMMTEyLDE2MCBMMTEyLDE5MiBMMzIsMTkyIFoiIGZpbGw9IiM3NjRiYTIiLz4KPC9zdmc+",
+    "sizes": "192x192",
+    "type": "image/svg+xml"
+  }]
+}
